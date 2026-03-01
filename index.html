@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokyo Revengers Wiki</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0b0b0b;
+color:#f5d77a;
+}
+
+header{
+background:black;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+letter-spacing:2px;
+border-bottom:2px solid #c9a227;
+}
+
+nav{
+text-align:center;
+margin:20px;
+}
+
+button{
+background:#c9a227;
+border:none;
+padding:10px 20px;
+margin:5px;
+cursor:pointer;
+font-weight:bold;
+border-radius:6px;
+}
+
+button:hover{
+background:#a8891c;
+}
+
+.container{
+padding:20px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:#111;
+border:1px solid #c9a227;
+border-radius:10px;
+padding:15px;
+margin:15px 0;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+box-shadow:0 0 15px #c9a227;
+}
+
+input{
+padding:10px;
+width:100%;
+margin-bottom:20px;
+border-radius:6px;
+border:1px solid #c9a227;
+background:black;
+color:#f5d77a;
+}
+
+/* ===== Animación Scroll ===== */
+
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:all 0.8s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Tokyo Revengers Wiki</header>
+
+<nav>
+<button onclick="mostrarInicio()">Inicio</button>
+<button onclick="mostrarPersonajes()">Personajes</button>
+</nav>
+
+<div class="container">
+
+<div id="inicio" class="reveal">
+<h2>Resumen</h2>
+<p>
+Takemichi Hanagaki viaja al pasado para salvar a Hinata Tachibana
+y cambiar el destino de la Tokyo Manji Gang.
+La historia explora lealtad, traición y segundas oportunidades.
+</p>
+</div>
+
+<div id="personajes" style="display:none;">
+<input type="text" placeholder="Buscar personaje..." onkeyup="buscar(this.value)">
+<div id="lista"></div>
+</div>
+
+</div>
+
+<script>
+
+const personajes = [
+{nombre:"Takemichi Hanagaki", edad:26, desc:"Protagonista que viaja en el tiempo."},
+{nombre:"Manjiro Sano (Mikey)", edad:15, desc:"Líder de la Tokyo Manji Gang."},
+{nombre:"Ken Ryuguji (Draken)", edad:15, desc:"Vicepresidente de Toman."},
+{nombre:"Keisuke Baji", edad:15, desc:"Capitán de la 1ª división."},
+{nombre:"Chifuyu Matsuno", edad:14, desc:"Leal compañero de Baji."},
+{nombre:"Kazutora Hanemiya", edad:15, desc:"Miembro fundador con pasado trágico."},
+{nombre:"Takashi Mitsuya", edad:15, desc:"Capitán de la 2ª división."},
+{nombre:"Hakkai Shiba", edad:16, desc:"Miembro de la 2ª división."}
+];
+
+function mostrarInicio(){
+document.getElementById("inicio").style.display="block";
+document.getElementById("personajes").style.display="none";
+}
+
+function mostrarPersonajes(){
+document.getElementById("inicio").style.display="none";
+document.getElementById("personajes").style.display="block";
+cargarLista();
+revealOnScroll();
+}
+
+function cargarLista(){
+let lista=document.getElementById("lista");
+lista.innerHTML="";
+
+personajes.forEach((p)=>{
+lista.innerHTML+=`
+<div class="card reveal">
+<h3>${p.nombre}</h3>
+<p><strong>Edad:</strong> ${p.edad}</p>
+<p>${p.desc}</p>
+</div>
+`;
+});
+}
+
+function buscar(texto){
+texto=texto.toLowerCase();
+let cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+card.style.display=
+card.innerText.toLowerCase().includes(texto)
+? "block" : "none";
+});
+}
+
+/* ===== Animación Scroll ===== */
+
+function revealOnScroll(){
+const reveals=document.querySelectorAll(".reveal");
+for(let i=0;i<reveals.length;i++){
+let windowHeight=window.innerHeight;
+let elementTop=reveals[i].getBoundingClientRect().top;
+let elementVisible=100;
+
+if(elementTop<windowHeight-elementVisible){
+reveals[i].classList.add("active");
+}
+}
+}
+
+window.addEventListener("scroll",revealOnScroll);
+revealOnScroll();
+
+</script>
+
+</body>
+</html>
